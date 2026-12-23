@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sharon Doering</title>
+<meta name="claude:search" content="The website of thriller novelist Sharon Doering, with Home, About, Events, Contact and Extra pages. Visitors browse three novels, open buy links by region, read praise and find media links. Dark black and misty blue look with bright blue buttons and rotating review quotes. Also called an author site.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&family=Open+Sans:wght@400;600&family=Oswald:wght@400;500&family=Raleway:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{color-scheme:dark;--blue:#21a9e1;--ink:#fff;--line:#3b3b3b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#071830;color:var(--ink);font:500 16px/1.65 Raleway,Arial,sans-serif;overflow-x:clip}
+#mist{position:fixed;top:-80px;left:-80px;width:calc(100% + 160px);height:calc(100% + 160px);z-index:-1;filter:blur(22px)}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:400;line-height:1.25;margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:var(--blue)}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.in{width:min(1200px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 26px;border:0;border-radius:3px;background:var(--blue);color:#00131d;font:600 15px/1.2 "Open Sans",Arial,sans-serif;cursor:pointer;text-align:center}
+.btn:hover{background:#5cc6f0;color:#00131d}
+.soc{display:flex;color:var(--blue);font-size:17px}.soc a{width:36px;height:44px;display:grid;place-items:center}.soc a:hover{color:#fff}
+.page{display:none}.page.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="mist" width="960" height="560" aria-hidden="true"></canvas>
+
+<style>
+.top{background:#000;border-bottom:1px solid var(--blue)}.top .in{display:flex;justify-content:flex-end}
+.head{background:#000;text-align:center;padding:26px 0 0}
+.logo{font:300 clamp(34px,6vw,60px)/1.1 Jost,"Century Gothic",sans-serif;text-transform:uppercase}
+.logo a:hover{color:#fff}
+nav{position:sticky;top:0;z-index:5;background:#000;border-bottom:1px solid var(--line)}
+nav .in{display:flex;flex-wrap:wrap;justify-content:center;column-gap:30px}
+nav a,nav button{font:600 14px "Open Sans",Arial,sans-serif;text-transform:uppercase;min-height:48px;display:flex;align-items:center;background:none;border:0;color:#fff;padding:0 2px;cursor:pointer}
+nav a.on,nav button:hover{color:var(--blue)}
+@media(max-width:480px){nav .in{column-gap:15px;width:calc(100% - 16px)}nav a,nav button{font-size:13px}}
+</style>
+<div class="top"><div class="in"><div class="soc"></div></div></div>
+<header class="head"><div class="logo"><a href="#home">Sharon Doering</a></div></header>
+<nav aria-label="Main"><div class="in">
+<a href="#home">Home</a><a href="#about">About</a><a href="#events">Events</a><a href="#contact">Contact</a><a href="#extra">Extra</a>
+<button id="cart" aria-label="Shopping cart"><i class="fa-solid fa-cart-shopping"></i></button>
+</div></nav>
+
+<main>
+<section class="page on" id="p-home">
+<style>
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 264px;gap:28px;padding:60px 0;align-items:start}
+.book{text-align:center}.book img{object-fit:cover;width:200px;height:300px;display:block;margin:0 auto 36px;box-shadow:0 10px 30px #0008}
+.book h2{font-size:32px;margin-bottom:32px}.buy{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.buy .btn{padding:10px 18px}
+.quote{background:#fff;color:#000;padding:40px 22px;font:400 clamp(24px,2.2vw,29px)/1.3 Oswald,"Arial Narrow",sans-serif;margin:0}
+.quote cite,.white cite{display:block;font:500 15px/1.5 Raleway,Arial,sans-serif;margin-top:22px}.rot{display:grid}.rot>*{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transition:opacity 1s,visibility 1s}.rot>.on{opacity:1;visibility:visible}
+.deep{background:#020c1ecc}.deep .in{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,460px);gap:50px;padding:64px 0}.rule{background:#fff;margin-block:36px}
+.tales{display:flex;flex-direction:column;justify-content:space-around}.story{margin-bottom:44px}.story:last-child{margin:0}.story h3{font-size:40px;margin-bottom:10px}.story p{font-size:18px;margin:0;max-width:62ch}
+.praise h3{font-size:30px;margin-bottom:10px}.praise p{margin:0 0 22px;font-size:15px}
+.white{background:#fff;color:#222;padding:0 0 28px;margin-top:44px}
+.bub{background:#0a9be3;color:#000;font:400 32px/1.15 Oswald,"Arial Narrow",sans-serif;padding:32px 18px 20px;max-width:380px;position:relative}
+.bub::after{content:"";position:absolute;left:18px;top:100%;border:9px solid transparent;border-top-color:#0a9be3;border-bottom:0}
+
+@media(max-width:1000px){.shelf{grid-template-columns:repeat(3,minmax(0,1fr))}.quote{grid-column:1/-1}.shelf .book img{object-fit:cover;width:min(200px,100%);height:auto}.book h2{font-size:26px}}
+@media(max-width:760px){.deep .in{grid-template-columns:minmax(0,1fr);gap:44px}.rule{display:none}}
+@media(max-width:600px){.shelf{grid-template-columns:minmax(0,1fr);gap:56px}}
+</style>
+<div class="in shelf">
+<article class="book"><img src="images/upstanding-young-man.png" width="200" height="300" alt="Cover of Upstanding Young Man by Sharon Doering"><h2>Available Now</h2><div class="buy" data-t="Upstanding Young Man"></div></article>
+<article class="book"><img src="images/confess-to-me.png" width="200" height="300" alt="Cover of Confess to Me by Sharon Doering"><h2>Available Now</h2><div class="buy" data-t="Confess to Me"></div></article>
+<article class="book"><img src="images/she-lies-close.png" width="200" height="300" alt="Cover of She Lies Close by Sharon Doering"><h2>Available Now</h2><div class="buy" data-t="She Lies Close"></div></article>
+<div class="quote" id="big"></div>
+</div>
+<div class="deep"><div class="in"><div class="tales"><article class="story"><h3>Upstanding Young Man</h3><p>McClane is a star wrestler with graduation only weeks away when he vanishes from his quiet Chicago suburb. His mother, Meg Hart, has spent years keeping up the look of a perfect family. Now the police are looking at her.</p></article><article class="story"><h3>Confess to Me</h3><p>Heather Hornne is going home. Getting through it means facing the poisonous family history she has worked hard to forget.</p></article><article class="story"><h3>She Lies Close</h3><p>Six months after five-year-old Ava Boone disappeared, Grace Wright learns that her new next-door neighbor was the only suspect. The less she sleeps, the harder it is to look away from his house.</p></article></div><div class="rule"></div><aside class="praise"><h3>Praise for She Lies Close</h3><p>“Sharon Doering arrives on the mystery scene with an explosive, darkly comedic thriller that belongs on every to read list. Scrupulously plotted with one of the most memorable protagonists I’ve read, SHE LIES CLOSE is a live wire of a debut.” <b>MARY KUBICA</b>, New York Times bestselling author of The Other Mrs.</p><p>“I am gasping for breath–what a terrific book. SHE LIES CLOSE is a masterclass in voice, a psychological tour de force, and one of the most original stories I’ve ever read. Doering’s talent leads the reader on a page-turning non-stop obsessive journey–but also skillfully weaves in true emotion and laugh out dark loud humor. Do not miss this!” <b>HANK PHILLIPPI RYAN</b>, USA Today bestselling author of The First to Lie</p><p>“SHE LIES CLOSE is a chilling twister of a thriller following embattled single mother Grace’s descent into paranoia and obsession. Dream and reality blur in Doering’s smart, compelling, and darkly funny portrait of a woman struggling to keep hold of her sanity, her family, and willing to do anything it takes to protect her children from the predator lurking on the edges of their lives. A remarkable debut.” <b>LISA UNGER</b>, New York Times bestselling author of The Stranger Inside</p><p>“This book should come with a warning: Contents are much darker and more shocking than they first appear. Every curve, every twist takes you further down the rabbit hole. Sharon Doering has written a crackling debut that should be on your 2020 list!” <b>SAMANTHA DOWNING</b>, Sunday Times bestselling author of My Lovely Wife and He Started It</p><p>“Dark, searing, and raw, She Lies Close by Sharon Doering is one of the most disturbing thrillers I’ve ever read, and I loved it. Doering puts a mother’s worst fears on the page, through the voice of a character unraveling so vividly that her terror and panic become your own. A no-holds-barred debut that builds tension and suspicion with every chapter, culminating in an ending that will shake you to your core.” <b>SAMANTHA M. BAILEY</b>, #1 bestselling author of Woman on the Edge</p><p>“She Lies Close grabbed me from the first page and wouldn’t let go. A fast-paced, taut, psychological mind-bender, that hits all the right notes. Sharon Doering has crafted a truly impressive debut that’s guaranteed to make her a writer to read for years to come.” <b>DJ PALMER</b>, USA Today bestselling author of Saving Meghan and The New Husband</p><p>“Doering’s She Lies Close is a psychological thriller unlike any you’ve read before. A perfect mixture of chilling suspense and twisting family secrets that will keep you alternating between rooting for Grace and worrying about her sanity. She Lies Close is an astonishing debut and Doering an amazing new voice in suspense fiction.” <b>JAMIE FREVELETTI</b>, Internationally bestselling and award-winning author of the Emma Caldridge series and author of Robert Ludlum’s The Janus Reprisal and The Geneva Strategy</p><p>“She Lies Close is an emotionally charged domestic thriller, packed with chills, and an unexpected ending that readers won’t see coming. Sharon Doering’s fast-paced, tension-filled debut makes her a writer to watch.” <b>JOANNA SCHAUFFHAUSEN</b>, author of The Vanishing Season</p><p>“A beautifully written debut thriller about a mother who will do anything to protect her children – vivid storytelling at a breathtaking pace.” <b>ALICE BLANCHARD</b>, author of A Breath After Drowning</p><p>“SHE LIES CLOSE is a terrifying yet deeply affecting exploration of how far a mother will go to protect her children in the face of evil. Doering’s fascinating and unforgettable characters surprise at every twist and turn.” <b>SOPHIE LITTLEFIELD</b>, National Bestselling Author</p></aside></div></div>
+<div class="white"><div class="in" id="low"></div></div>
+</section>
+
+<section class="page" id="p-about">
+<style>
+.blk{background:#000}.ab{display:grid;grid-template-columns:240px minmax(0,1fr);gap:60px;padding:60px 0}.ab img{width:100%;height:auto;max-width:240px;border-radius:6px}
+.ab p{margin:0 0 18px;max-width:64ch}@media(max-width:640px){.ab{grid-template-columns:minmax(0,1fr);gap:30px}}
+</style>
+<div class="blk"><div class="in ab"><img src="images/sharon-doering.png" width="240" height="320" alt="Sharon Doering">
+<div><h1 style="font-size:34px;margin-bottom:18px">About</h1><p>Sharon Doering lives in the Chicago area with her family and their dogs.</p><p>She has been a science professor (Columbia College Chicago), a biotech stock analyst (in the Chicago Loop), and a xenotransplantation researcher (Ward Building, NWU, Chicago Ave). She has also been a good waitress, a mediocre bartender, and a terrible maid.</p><p>Sharon is working on her next novel.</p></div></div></div>
+</section>
+
+<section class="page" id="p-events">
+<style>
+.ev{padding:70px 0 90px}.ev h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#pics{display:flex;flex-wrap:wrap;justify-content:space-around;align-items:flex-start;gap:60px 50px}
+#pics>*{display:block;max-width:100%;transform:rotate(var(--r));margin-top:var(--y)}#pics img{display:block;width:100%;height:auto;box-shadow:0 12px 34px #0a4a7a88}
+@media(max-width:600px){#pics>*{margin-top:0}}
+</style>
+<div class="blk"><div class="in ev"><h1>Events</h1><div id="pics"></div></div></div>
+</section>
+
+<section class="page" id="p-contact">
+<style>
+.ct{text-align:center;padding:70px 0 80px}.ct h1{font-size:36px;margin-bottom:44px}.ct h2{font-size:26px;margin:70px 0 12px}
+form{display:grid;gap:14px;width:min(470px,100%);margin-inline:auto;text-align:left}
+input,textarea{width:100%;font:500 16px Raleway,Arial,sans-serif;background:#3a3a3a;color:#fff;border:1px solid #666;border-radius:3px;padding:12px}
+::placeholder{color:#ddd}.msg{margin:0;text-align:center}.ct address{font:400 18px/1.6 Oswald,"Arial Narrow",sans-serif;margin-bottom:36px}
+</style>
+<div class="in ct"><h1>Join my mailing list</h1>
+<form id="join"><input id="join-mail" type="email" required placeholder="Email address*" aria-label="Email address"><button class="btn">Subscribe</button><p class="msg" role="status"></p></form>
+<h2>Agent</h2><address>Barbara Poelle<br>Word One Literary<br><a href="mailto:barbara@wordonelit.com">barbara@wordonelit.com</a></address><button class="btn" id="cm">Contact Me</button></div>
+</section>
+
+<section class="page" id="p-extra">
+<style>.ex{background:#242424;text-align:center;padding:40px 20px}.ex h1{font-size:30px;margin-bottom:14px}.ex a{display:block;padding:10px}</style>
+<div class="blk" style="padding-bottom:24px"><div class="in ex"><h1>Media Links</h1><a href="https://www.dailymail.co.uk/home/books/article-9649877/CHILLERS.html">Daily Mail Chillers Book Reviews</a><a href="https://www.femalefirst.co.uk/books/sharon-doering-confess-to-me-1303703.html">Female First Magazine article</a><a href="https://www.rachelreadit.co.uk/bookreview-confess-to-me-by-sharon-doering/">Book Reviews by Rachel Read It</a><a href="https://bookreviewsbyshalini.com/2021/06/18/book-review-confess-to-me-by-sharon-doering-sharonjdoering-titanbooks-bookreview-bookblogger-suspense/">Shalini’s Books &amp; Reviews</a><a href="https://morningstaronline.co.uk/article/c/crime-fiction-6">Morning Star Crime Fiction Review</a><a href="https://www.judithdcollinsconsulting.com/single-post/2020/11/25/confess-to-me">Judith Collins Book Blog</a></div></div>
+</section>
+</main>
+
+<style>
+.foot{background:#000}.foot .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:16px 0;font-size:14px;color:#bbb}
+dialog{width:min(340px,100% - 32px);border:0;border-radius:4px;background:#e4e6e8;color:#222;padding:24px;text-align:center}dialog::backdrop{background:#000a}
+dialog h2{font-size:32px;margin-bottom:24px}.shops{display:grid;gap:10px;justify-items:center;margin-bottom:30px}dialog form{margin-bottom:20px}
+</style>
+<footer class="foot"><div class="in"><span>Copyright 2026 - Sharon Doering</span><div class="soc"></div></div></footer>
+
+<dialog id="shop"><h2></h2><div class="shops"></div><button class="btn" data-x>Close</button></dialog>
+<dialog id="bag"><h2>Your cart</h2><p>Your cart is empty.</p><button class="btn" data-x>Close</button></dialog>
+<dialog id="mail"><h2>Contact me</h2><p>Email Sharon at<br><a href="mailto:sharondoeringbooks@gmail.com"><b>sharondoeringbooks@gmail.com</b></a></p><button class="btn" data-x>Close</button></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// Edit these: social links, shops by region, events
+const social=[['brands fa-facebook-f','Facebook','https://www.facebook.com/SharonJDoering'],['brands fa-x-twitter','X','https://twitter.com/SharonJDoering'],['brands fa-instagram','Instagram','https://www.instagram.com/sharondoeringauthor/'],['brands fa-goodreads-g','Goodreads','https://www.goodreads.com/author/show/6094159.Sharon_Doering?from_search=true'],['regular fa-envelope','Email','mailto:sharondoeringbooks@gmail.com']];
+// A single address opens directly; a list opens the pop-up
+const shops={
+'Upstanding Young Man':{'Buy Now':'https://www.penguinrandomhouse.com/books/789613/upstanding-young-man-by-sharon-doering/'},
+'Confess to Me':{
+US:[['Amazon','https://www.amazon.com/Confess-Me-Sharon-Doering/dp/1789097193/'],['B & N','https://www.barnesandnoble.com/w/confess-to-me-sharon-doering/1137831566?ean=9781789097191'],['Indiebound','https://www.indiebound.org/book/9781789097191'],['Hudson','https://www.hudsonbooksellers.com/book/9781789097191'],['BAM','https://www.booksamillion.com/search?filter=&id=7827647265587&query=confess+to+me'],['Google Play','https://play.google.com/store/books/details/Sharon_Doering_Confess_to_Me?id=CLYBEAAAQBAJ'],['KOBO','https://www.kobo.com/us/en/ebook/confess-to-me']],
+UK:[['Amazon UK','https://www.amazon.co.uk/Confess-Me-Sharon-Doering/dp/1789097193/']],
+'AU/NZ':'https://www.booktopia.com.au/confess-to-me-sharon-doering/book/9781789097191.html'},
+'She Lies Close':{
+US:[['Amazon','https://www.amazon.com/She-Lies-Close-Sharon-Doering/dp/1789094194/'],['B & N','https://www.barnesandnoble.com/w/she-lies-close-sharon-doering/1135124313'],['Indiebound','https://www.indiebound.org/book/9781789094190'],['Hudson','https://www.hudsonbooksellers.com/book/9781789094190'],['BAM','https://www.booksamillion.com/search?id=7827647265587&query=she+lies+close&filter='],['Google Play','https://play.google.com/store/books/details/Sharon_Doering_She_Lies_Close?id=MHysDwAAQBAJ'],['KOBO','https://www.kobo.com/us/en/ebook/she-lies-close']],
+UK:[['Forbidden Planet','https://forbiddenplanet.com/288225-she-lies-close/?affid=titanbooks'],['Amazon UK','https://www.amazon.co.uk/She-Lies-Close-Sharon-Doering-ebook/dp/B084QH7VLV/']],
+'AU/NZ':'https://www.booktopia.com.au/she-lies-close-sharon-doering/book/9781789094190.html'}};
+// Event images: [file name, folder on sharondoering.com, width, tilt, drop, description, link, small stand-in]
+// Each one loads from images/events/ if the file is there, otherwise from sharondoering.com, otherwise the stand-in
+const events=[
+['IMG_9600-200x356.png','2021/06',230,-3,0,'Instagram Live interview between Wendy Walker and Sharon Doering','https://www.instagram.com/tv/CP_dwMAg2tG/','images/event-preview-1.png'],
+['IMG_9603-200x356.png','2021/06',230,2,90,'Instagram Live chat between PJ Vernon and Sharon Doering','https://www.instagram.com/tv/CP67Yh3qdgd/','images/event-preview-2.png'],
+['Copy-of-Copy-of-Copy-of-Copy-of-GOODREADS-GIVEAWAY-2-1-400x400.png','2021/06',380,-1.5,30,'Confess to Me book tour dates, June 9 to June 17','','images/event-preview-3.png'],
+['IMG_2626-200x249.jpg','2020/08',220,3,60,'Sharon Doering event'],
+['citylit-400x223.jpg','2020/10',400,-2,0,'Sharon Doering event'],
+['instagram-400x400.png','2020/10',330,1.5,70,'Sharon Doering event'],
+['IMG_4870-200x260.jpg','2020/10',220,-3,20,'Sharon Doering event']];
+// Quotes that rotate every 7 seconds: big = white box, low = bottom of the home page
+const big=[['“Doering’s wordsmithing is the absolute gold standard.”','New York Journal of Books',''],['“Somewhere between OZARK and SHARP OBJECTS, there is Sharon Doering’s CONFESS TO ME. Get settled in for a long night of reading, because you won’t put this one down.”','Samantha Downing',', International bestselling author of My Lovely Wife and He Started It'],['“Brilliant, vicious and wildly compulsive, CONFESS TO ME is a masterpiece of a thriller. You don’t devour this book — it devours you.”','PJ Vernon',', author of Bath Haus']];
+const low=[['“A crackling debut that should be on your 2020 list!”','Samantha Downing',', Sunday Times bestselling author of My Lovely Wife and He Started It'],['“Vivid storytelling at a breathtaking pace.”','Alice Blanchard',', author of A Breath After Drowning'],['“Dark, searing, and raw.”','Samantha M. Bailey',', author of Woman on the Edge']];
+const rotate=(id,list,cls)=>{const e=$(id);e.classList.add('rot');e.innerHTML=list.map(([q,n,r],i)=>`<blockquote class="${i?'':'on'}"><div class="${cls}">${q}</div><cite>– <b>${n}</b>${r}</cite></blockquote>`).join('');let i=0;setInterval(()=>{if(e.matches(':hover'))return;e.children[i].className='';i=(i+1)%list.length;e.children[i].className='on'},7000)};
+rotate('#big',big,'');rotate('#low',low,'bub');
+$$('.soc').forEach(e=>e.innerHTML=social.map(([i,n,u])=>`<a href="${u}" aria-label="${n}"><i class="fa-${i}"></i></a>`).join(''));
+$$('[data-t]').forEach(e=>e.innerHTML=Object.entries(shops[e.dataset.t]).map(([r,u])=>{const l=r==='Buy Now'?r:'Buy<br>'+r;return Array.isArray(u)?`<button class="btn" data-r="${r}" data-b="${e.dataset.t}">${l}</button>`:`<a class="btn" href="${u}">${l}</a>`}).join(''));
+$('#pics').append(...events.map(([f,d,w,t,y,alt,link,spare])=>{const a=document.createElement(link?'a':'div'),m=new Image(),src=['images/events/'+f,'https://sharondoering.com/wp-content/uploads/'+d+'/'+f,spare].filter(Boolean);if(link)a.href=link;a.style.cssText=`width:${w}px;--r:${t}deg;--y:${y}px`;m.alt=alt;m.onerror=()=>src.length?m.src=src.shift():a.remove();m.src=src.shift();a.append(m);return a}));
+const go=()=>{const n=location.hash.slice(1),p=$('#p-'+(/^[a-z]+$/.test(n)?n:'home'))?n||'home':'home';$$('.page').forEach(e=>e.classList.toggle('on',e.id==='p-'+p));$$('nav a').forEach(a=>{const on=a.hash==='#'+p;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});scrollTo(0,0)};
+addEventListener('hashchange',go);go();
+addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){$('#shop h2').textContent=b.dataset.r+' Purchases';$('.shops').innerHTML=shops[b.dataset.b][b.dataset.r].map(([n,u])=>`<a class="btn" href="${u}">${n.replace('&','&amp;')}</a>`).join('');$('#shop').showModal()}
+if(e.target.closest('[data-x]')||e.target.matches('dialog'))e.target.closest('dialog').close()});
+$('#cart').onclick=()=>$('#bag').showModal();$('#cm').onclick=()=>$('#mail').showModal();
+$$('form').forEach(f=>f.onsubmit=e=>{e.preventDefault();f.querySelector('.msg').textContent='The mailing list is not connected yet, so you were not signed up.'});
+// Misty water with hanging tree reflections
+const c=$('#mist').getContext('2d'),W=960,H=560;let s=11;const R=()=>(s=s*16807%2147483647)/2147483647;
+const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0c2747');g.addColorStop(.5,'#123b66');g.addColorStop(1,'#1d4a86');c.fillStyle=g;c.fillRect(0,0,W,H);
+const blob=(x,y,r,col)=>{const q=c.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,col+'55');q.addColorStop(1,col+'00');c.fillStyle=q;c.fillRect(x-r,y-r,2*r,2*r)};
+for(let i=0;i<110;i++)blob(R()*W,R()*H,40+R()*150,['#04101f','#3f74b5','#0a1f3d','#2f6f9a'][i%4]);
+const limb=(x,y,a,l,w)=>{if(w<.5)return;const X=x+Math.cos(a)*l,Y=y+Math.sin(a)*l;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke();if(w<2)blob(X,Y,16+R()*14,'#020a16');limb(X,Y,a-.15-R()*.4,l*.82,w*.68);limb(X,Y,a+.15+R()*.4,l*.82,w*.68)};
+c.strokeStyle='#020a1699';[[90,-10],[330,-30],[700,-20],[880,-10]].forEach(([x,y])=>limb(x,y,1.57,85,9));
+for(let y=0;y<H;y+=5){c.fillStyle=`rgba(120,170,220,${R()*.035})`;c.fillRect(0,y,W,2)}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
